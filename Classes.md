@@ -1,6 +1,6 @@
 ![Диаграмма](https://github.com/AlbertoWhite/GuarantSystem/blob/develop/blockchain/Diagram.png)
 
-Main {
+contract item {
 - S[]
 - M[]
 - SC[]
