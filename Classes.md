@@ -1,32 +1,45 @@
-![Диаграмма](https://github.com/AlbertoWhite/GuarantSystem/blob/develop/blockchain/Diagram.png)
+![Diagram](https://github.com/AlbertoWhite/GuarantSystem/blob/develop/blockchain/Diagram.png)
+
+Data types:
+- address - address in the blockchain
+- address (private) - address that is not accessible via API
+- string - text data
+- uint - unsigned integer (positive integers)
+- uint (time) - number of seconds from 01.01.1970 (standard way of keeping track of the time)
 
 contract Item {
-- address of contract (id)
-- serial number (serial)
-- info about item (info)
-- address of manufacturer (manufacturerID)
-- address of vendor (vendorID)
-- address of owner (ownerID)
-- date of creating (created)
-- warranty period (warrantyPeriod)
-- warranty terms (warrantyTerms)
-- date of activation (activated)
+- id              (address)      - address of the contract
+- ownerID         (address)      - private address of the owner of the item
+- serial          (string)       - serial number of the item
+- info            (string)       - information about the item (model, characteristics, etc.)
+- manufacturerID  (address)      - address of the manufacturer's contract
+- vendorID        (address)      - address of the vendor's contract
+- created         (uint (time))  - time of creation of the item
+- warrantyPeriod  (uint (time))  - warranty duration
+- warrantyTerms   (string)       - terms (conditions) of the warranty for the item
+- activated       (uint (time))  - time of activation of the warranty
+- status          (Status)       - status of the item
+- history         ([Action])     - history of the item
 
-1. constuctor - принимает серийный номер(string), информацию о товаре(string), срок гарантии(uint), условия гарантии(string) и заполняет соответствующие поля. (msg.sender - указывает на адрес, который запустил контракт);
-2. function newOwner - принимает адрес (owner - address) - присваивает адрес полю OwnerID    
+- constructor (string serial, string info, uint warrantyPeriod, string warrantyTerms)
+  - Constructor of the contract
+  - Accepts serial number (string), information about the item (string), warranty period (uint (time)), warranty terms (string)
+  - Sets the address of the sender of the transaction as manufacturerID upon creation
+
+- newOwner - принимает адрес (owner - address) - присваивает адрес полю OwnerID    
 }
 
 contract Manufacturer {
-- address of contract (id)
-- address of owner (ownerID)
-- name (name)
-- physical address (physicalAddress)
-- registration number (registrationNumber)
-- array of vendors
-- array of serviceCenters
-- array of pendingVendors
-- array of pendingServiceCenters
-- array of pendingItems
+- id                     (address)            - address of the contract
+- ownerID                (address (private))  - private address of the manufacturer
+- name                   (string)             - Name of the manufacturer
+- physicalAddress        (string)             - Physical address of the manufacturer
+- registrationNumber     (string)             - Registration number of the manufacturer
+- vendors                ([address])          - vendors that are in partnership
+- serviceCenters         ([address])          - service centers that are in partnership
+- pendingVendors         ([address])          - vendors that request partnership
+- pendingServiceCenters  ([address])          - service centers that request partnership
+- pendingItems           ([address])          - items that are not yet sold
 
 1. constructor - принимает имя пр-ля(nameArg - string), физ-кий адрес(physicalAddressArg - string memory), регистрационный номер(registrationNumberArg - string)  и заполняет соответствующие поля;
 
