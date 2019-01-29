@@ -151,40 +151,10 @@ contract ServiceCenter {
   - Removes given manufacturer from this contract's manufacturers[]
   - Removes this contract's id from manufacturer's serviceCenters[]
 
-- array of requests
- mapping(address => address) product - сопоставление адресу владельца его продукта
+- constructor - принимает имя сц (nameArg - memory string), физическое имя (physicalAddressArg - string memory), регистрационный номер (registrationNumberArg - string memory ) и заполняет соответствующие поля;
 
-1. constructor - принимает имя сц (nameArg - memory string), физическое имя (physicalAddressArg - string memory), регистрационный номер (registrationNumberArg - string memory ) и заполняет соответствующие поля;
+- function addManufacturer - принимает адрес пр-ля (m - address) - если находит его в массиве pendingManufacturersБ то удаляет его оттуда и добавляет в массив  manufacturers. Обращается к версии контракта Manufacturer и вызывает функцию receiveServiceCenter;
 
-2. function addManufacturer - принимает адрес пр-ля (m - address) - если находит его в массиве pendingManufacturersБ то удаляет его оттуда и добавляет в массив  manufacturers. Обращается к версии контракта Manufacturer и вызывает функцию receiveServiceCenter;
-
-3. function receiveManufacturer - принимает адрес (m - address) - если не находит адрес в массиве pendingManufacturers добавляет его туда;
-
-4. function removeManufacturer - принимает адрес пр-ля (m - address) - если находит его в массиве manufacturers, то удаляет оттуда, обращается в контракту Manufacturer и вызывает функцию removeServiceCenter;
-
-5. function putRequest - принимает адрес владельца(_owner - address), адрес техники ( _item - address) - если не находит адрес владельца в списке, заносит его туда и присваивает данному владельцу адрес техники.
-}
-```
-
-```
-contract User {
-- id                      (address)             - address of the contract
-- ownerID                 (address (private))   - private address of the user
-- array of offers
-mapping (address => address) offerToOwner - сопоставление адресу владельца его продукта
-
-1. constructor - ничего не принимает, заполняет поле owner;
-
-2. function buy - принимает адрес товара(_item - address), адрес владельца(owner-address) - вызывает контракт Item и обращается к функции newOwner;
-
-3. function present - принимает адрес товара(_item - address), адрес будущего владельца (_newOwner - address), проверят, что обращающийся к функции - владелец контракта, вызывает контракт Item и обращается к функции newOwner;
-
-4. function sell - принимает адрес товара (_item - address), принимает адрес нового владельца (_newOwner - address )-проверят, что обращающийся к функции - владелец контракта, если_newOwner находится в массиве offers и нужный товар ему сопоставлен, то удаляет сопоставление и элемент массива, обращается к контракту Item и вызывает newOwner;
-
-5. function Offer - принимает адрес нового владельца (_newOwner - address), принимает адрес товара (_item - address) - обращается к контракту User и вызывает функцию addOffer;
-
-6. function addOffer - принимает адрес товара (_item - address ) - добавляет в массив offers  и присваивает ему адрес товара
-
-7. function addRequest - принимает адрес сц (_SC - address), адрес товара (_item - address ) - обращается к контракту ServiceCenter и вызывает функцию putRequest;
+- function removeManufacturer - принимает адрес пр-ля (m - address) - если находит его в массиве manufacturers, то удаляет оттуда, обращается в контракту Manufacturer и вызывает функцию removeServiceCenter;
 }
 ```
