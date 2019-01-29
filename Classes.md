@@ -8,7 +8,7 @@ Data types:
 - uint (time) - number of seconds from 01.01.1970 (standard way of keeping track of the time)
 
 contract Item {
-- id              | (address)      - address of the contract
+- id              :-- (address)      - address of the contract
 - ownerID         | (address)      - private address of the owner of the item
 - serial          | (string)       - serial number of the item
 - info            | (string)       - information about the item (model, characteristics, etc.)
