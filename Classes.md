@@ -7,7 +7,6 @@ Data types:
 - uint - unsigned integer (positive integers)
 - uint (time) - number of seconds from 01.01.1970 (standard way of keeping track of the time)
 
-```
 contract Item {
 - id              | (address)      - address of the contract
 - ownerID         | (address)      - private address of the owner of the item
@@ -29,7 +28,6 @@ contract Item {
 
 - newOwner - принимает адрес (owner - address) - присваивает адрес полю OwnerID    
 }
-```
 
 contract Manufacturer {
 - id                     (address)            - address of the contract
