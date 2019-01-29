@@ -42,7 +42,7 @@ contract Item {
 
 - changeOwner (address)
   - Can only be completed with both sides consent
-  - Tries to change owner of the item
+  - Requests change of the owner of the item
 
 - log (Action)
   - logs action in the history
@@ -74,7 +74,7 @@ contract Manufacturer {
 
 - addVendor (address vendor)
   - Can be applied only by the manufacturer
-  - Tries to make a partnership with given vendor
+  - Requests a partnership with given vendor
 
 - removeVendor (address vendor)
   - Can be applied only by the manufacturer or partnered vendor
@@ -83,7 +83,7 @@ contract Manufacturer {
 
 - addServiceCenter (address serviceCenter)
   - Can be applied only by the manufacturer
-  - Tries to make a partnership with given service center
+  - Requests a partnership with given service center
 
 - removeServiceCenter (address serviceCenter)
   - Can be applied only by the manufacturer or partnered service center
@@ -92,7 +92,7 @@ contract Manufacturer {
 
 - toVendor (address vendor, address item)
   - Can only be applied by the manufacturer
-  - Tries to transfer given item to given vendor
+  - Requests a transfer of given item to given vendor
   - Sets sellerID of the item to the address of the vendor
 }
 ```
@@ -114,7 +114,7 @@ contract Vendor {
 
 - addManufacturer (address manufacturer)
   - Can be applied only by the vendor
-  - Tries to make a partnership with given manufacturer
+  - Requests a partnership with given manufacturer
 
 - removeManufacturer (address manufacturer)
   - Can be applied only by the vendor or partnered manufacturer
@@ -123,7 +123,7 @@ contract Vendor {
 
 - fromManufacturer (address manufacturer, address item)
   - Can only be applied by the vendor
-  - Tries to recieve given item by the given manufacturer
+  - Requests a recieval of given item by the given manufacturer
 }
 ```
 
@@ -144,17 +144,25 @@ contract ServiceCenter {
 
 - addManufacturer (address manufacturer)
   - Can only be applied by the service center
-  - Tries to make a partnership with given manufacturer
+  - Request a partnership with given manufacturer
 
 - removeManufacturer (address manufacturer)
   -
   - Removes given manufacturer from this contract's manufacturers[]
   - Removes this contract's id from manufacturer's serviceCenters[]
 
-- constructor - принимает имя сц (nameArg - memory string), физическое имя (physicalAddressArg - string memory), регистрационный номер (registrationNumberArg - string memory ) и заполняет соответствующие поля;
+- constructor (string name, string physicalAddress, string registrationNumber)
+  - Constructs the contract with given name, physical address and registration number of the service center
+  - Sets the address of the creator as ownerID upon creation
 
-- function addManufacturer - принимает адрес пр-ля (m - address) - если находит его в массиве pendingManufacturersБ то удаляет его оттуда и добавляет в массив  manufacturers. Обращается к версии контракта Manufacturer и вызывает функцию receiveServiceCenter;
+- addManufacturer (address manufacturer)
+  - Can be applied only by the service center
+  - Requests partnership with given manufacturer
 
-- function removeManufacturer - принимает адрес пр-ля (m - address) - если находит его в массиве manufacturers, то удаляет оттуда, обращается в контракту Manufacturer и вызывает функцию removeServiceCenter;
+- removeManufacturer (address manufacturer)
+  - Can be applied only by the service center or partnered manufacturer
+  - Removes given manufacturer from this contract's manufacturers[]
+  - Removes this contract's id from manufacturer's vendors[]
+
 }
 ```
