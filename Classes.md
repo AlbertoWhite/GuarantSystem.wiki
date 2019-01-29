@@ -7,14 +7,15 @@ Data types:
 - uint - unsigned integer (positive integers)
 - uint (time) - number of seconds from 01.01.1970 (standard way of keeping track of the time)
 
+```
 contract Item {
-- id              :-- (address)      - address of the contract
-- ownerID         | (address)      - private address of the owner of the item
-- serial          | (string)       - serial number of the item
-- info            | (string)       - information about the item (model, characteristics, etc.)
-- manufacturerID  | (address)      - address of the manufacturer's contract
-- vendorID        | (address)      - address of the vendor's contract
-- created         | (uint (time))  - time of creation of the item
+- id              (address)      - address of the contract
+- ownerID         (address)      - private address of the owner of the item
+- serial          (string)       - serial number of the item
+- info            (string)       - information about the item (model, characteristics, etc.)
+- manufacturerID  (address)      - address of the manufacturer's contract
+- vendorID        (address)      - address of the vendor's contract
+- created         (uint (time))  - time of creation of the item
 - warrantyPeriod  (uint (time))  - warranty duration
 - warrantyTerms   (string)       - terms (conditions) of the warranty for the item
 - activated       (uint (time))  - time of activation of the warranty
@@ -28,7 +29,9 @@ contract Item {
 
 - newOwner - принимает адрес (owner - address) - присваивает адрес полю OwnerID    
 }
+```
 
+```
 contract Manufacturer {
 - id                     (address)            - address of the contract
 - ownerID                (address (private))  - private address of the manufacturer
@@ -57,7 +60,9 @@ contract Manufacturer {
 
 8. function removeServiceCenter - принимает адрес (sc - address) - если находит адрес в массиве serviceCenters, удаляет его, вызывает версию контракта ServiceCenter и обращается removeManufacturer.
 }
+```
 
+```
 contract Vendor {
  - address of contract (id)
  - address of owner (ownerID)
@@ -75,7 +80,9 @@ contract Vendor {
 
 4. function removeManufacturer - принимает адрес пр-ля (m - address) - если находит адрес в массиве  manufacturers, удаляет его оттуда, вызывает контракт Manufacturer и обращается к функции removeVendor(id);
 }
-     
+```
+
+```     
 contract ServiceCenter {
 - address of contract (id)
 - address of owner (ownerID)
@@ -96,8 +103,11 @@ contract ServiceCenter {
 4. function removeManufacturer - принимает адрес пр-ля (m - address) - если находит его в массиве manufacturers, то удаляет оттуда, обращается в контракту Manufacturer и вызывает функцию removeServiceCenter;
     
 5. function putRequest - принимает адрес владельца(_owner - address), адрес техники ( _item - address) - если не находит адрес владельца в списке, заносит его туда и присваивает данному владельцу адрес техники. 
-    
- contract User {
+}
+```
+
+```    
+contract User {
 -  address of contract (id)
 -  address of owner (owner)
 -  array of offers
@@ -117,3 +127,4 @@ mapping (address => address) offerToOwner - сопоставление адре�
 
 7. function addRequest - принимает адрес сц (_SC - address), адрес товара (_item - address ) - обращается к контракту ServiceCenter и вызывает функцию putRequest;
 }
+```
