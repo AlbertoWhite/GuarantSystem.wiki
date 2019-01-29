@@ -59,6 +59,8 @@ contract Manufacturer {
 - registrationNumber     (string)             - Registration number of the manufacturer
 - vendors                ([address])          - vendors that are in partnership
 - serviceCenters         ([address])          - service centers that are in partnership
+- pendingVendors         ([address])          - vendors that request partnership
+- serviceCentersVendors  ([address])          - service centers that request partnership
 - pendingItems           ([address])          - items that are not yet sold
 
 - constructor (string name, string physicalAddress, string registrationNumber)
@@ -103,6 +105,7 @@ contract Vendor {
 - physicalAddress         (string)              - Physical address of the vendor
 - registrationNumber      (string)              - Registration number of the vendor
 - manufacturers           ([address])           - manufacturers that are in partnership
+- pendingManufacturers    ([address])           - manufacturers that request partnership
 - pendingItems            ([address])           - items that are not yet sold
 
 - constructor (string name, string physicalAddress, string registrationNumber)
@@ -132,6 +135,7 @@ contract ServiceCenter {
 - physicalAddress         (string)              - Physical address of the service center
 - registrationNumber      (string)              - Registration number of the service center
 - manufacturers           ([address])           - manufacturers that are in partnership
+- pendingManufacturers    ([address])           - manufacturers that request partnership
 - pendingItems            ([address])           - items that are not yet processed
 
 - constructor (string name, string physicalAddress, string registrationNumber)
