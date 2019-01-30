@@ -5,19 +5,19 @@ Data types:
 - string - text data
 - uint - unsigned integer (positive integers)
 - uint (time) - number of seconds from 01.01.1970 (standard way of keeping track of time)
-- ContractType
+- enum ContractType
   - NON_AUTHORIZED
   - ITEM
   - USER
   - MANUFACTURER
   - VENDOR
   - SERVICE_CENTER
-- Status
+- enum Status
   - Normal
   - On Service
   - Defected
   - Returned
-- Action
+- enum Action
   - Creation
   - Transfer
   - Changed Owner
@@ -27,22 +27,22 @@ Data types:
 
 ```
 contract Main {
-- registerUser () -> address user
-  - Creates User contract, sets it's ownerID as the address of the requester
+- registerUser (address owner) -> address user
+  - Creates User contract, sets it's ownerID
   - Returns contract's address
 
-- registerManufacturer (string name, string physicalAddress, string registrationNumber) -> address manufacturer
-  - Creates Manufacturer contract, sets it's ownerID as the address of the requester
+- registerManufacturer (address ownerID, string name, string physicalAddress, string registrationNumber) -> address manufacturer
+  - Creates Manufacturer contract, sets it's ownerID
   - Fills name, physicalAddress and registrationNumber of the contract
   - Returns contract's address
 
-- registerVendor (string name, string physicalAddress, string registrationNumber) -> address vendor
-  - Creates Vendor contract, sets it's ownerID as the address of the requester
+- registerVendor (address ownerID, string name, string physicalAddress, string registrationNumber) -> address vendor
+  - Creates Vendor contract, sets it's ownerID
   - Fills name, physicalAddress and registrationNumber of the contract
   - Returns contract's address
 
-- registerServiceCenter (string name, string physicalAddress, string registrationNumber) -> address serviceCenter
-  - Creates ServiceCenter contract, sets it's ownerID as the address of the requester
+- registerServiceCenter (address ownerID, string name, string physicalAddress, string registrationNumber) -> address serviceCenter
+  - Creates ServiceCenter contract, sets it's ownerID
   - Fills name, physicalAddress and registrationNumber of the contract
   - Returns contract's address
 }
@@ -79,43 +79,36 @@ contract Item {
 
 ```
 contract Manufacturer {
-- id                     (address)            - address of the contract
-- ownerID                (address (private))  - private address of the manufacturer
-- name                   (string)             - Name of the manufacturer
-- physicalAddress        (string)             - Physical address of the manufacturer
-- registrationNumber     (string)             - Registration number of the manufacturer
-- vendors                ([address])          - vendors that are in partnership
-- serviceCenters         ([address])          - service centers that are in partnership
-- pendingVendors         ([address])          - vendors that request partnership
-- serviceCentersVendors  ([address])          - service centers that request partnership
-- pendingItems           ([address])          - items that are not yet sold
+- id                      (address)             - address of the contract
+- ownerID                 (address (private))   - private address of the manufacturer
+- name                    (string)              - Name of the manufacturer
+- physicalAddress         (string)              - Physical address of the manufacturer
+- registrationNumber      (string)              - Registration number of the manufacturer
+- vendors                 ([address])           - vendors that are in partnership
+- serviceCenters          ([address])           - service centers that are in partnership
+- receivedPatnerships     ([address])           - vendors and service centers that requested partnership
+- requestedPatnerships    ([address])           - vendors and service centers that were requested partnership
+- pendingItems            ([address])           - items that are not yet sold
 
-- constructor (string name, string physicalAddress, string registrationNumber)
-  - Constructs the contract with given name, physical address and registration number of the manufacturer
+- constructor (address owner, string name, string physicalAddress, string registrationNumber)
+  - Constructs the contract with given owner, name, physical address and registration number of the manufacturer
   - Sets the address of the creator as ownerID upon creation
 
-- createItem (string serial, string info, uint warrantyPeriod, string warrantyTerms)
-  - Can be applied only by the manufacturer
+- createItem (string serial, string info, uint warrantyPeriod, string warrantyTerms) -> address item
+  - Can be applied only by the owner
   - Creates item contract with given serial, info, warranty period and warranty terms
   - Appends address of the created item to pendingItems[]
+  - Returns item's address
 
-- addVendor (address vendor)
-  - Can be applied only by the manufacturer
-  - Requests a partnership with given vendor
+- requestPartnership (address partner)
 
-- removeVendor (address vendor)
-  - Can be applied only by the manufacturer or partnered vendor
-  - Removes given vendor from this contract's vendors[]
-  - Removes this contract's id from vendor's manufacturers[]
+- acceptPartnership (address partner)
 
-- addServiceCenter (address serviceCenter)
-  - Can be applied only by the manufacturer
-  - Requests a partnership with given service center
+- declinePartnership (address partner)
 
-- removeServiceCenter (address serviceCenter)
-  - Can be applied only by the manufacturer or partnered service center
-  - Removes given service center from this contract's serviceCenters[]
-  - Removes this contract's id from service center's manufacturers[]
+- revertPartnership (address partner)
+
+- cancelPartnership (address partner)
 
 - toVendor (address vendor, address item)
   - Can only be applied by the manufacturer
@@ -132,21 +125,23 @@ contract Vendor {
 - physicalAddress         (string)              - Physical address of the vendor
 - registrationNumber      (string)              - Registration number of the vendor
 - manufacturers           ([address])           - manufacturers that are in partnership
-- pendingManufacturers    ([address])           - manufacturers that request partnership
+- receivedPatnerships     ([address])           - manufacturers that requested partnership
+- requestedPatnerships    ([address])           - manufacterers that were requested partnership
 - pendingItems            ([address])           - items that are not yet sold
 
-- constructor (string name, string physicalAddress, string registrationNumber)
-  - Constructs the contract with given name, physical address and registration number of the vendor
+- constructor (address owner, string name, string physicalAddress, string registrationNumber)
+  - Constructs the contract with given owner, name, physical address and registration number of the vendor
   - Sets the address of the creator as ownerID upon creation
 
-- addManufacturer (address manufacturer)
-  - Can be applied only by the vendor
-  - Requests a partnership with given manufacturer
+- requestPartnership (address partner)
 
-- removeManufacturer (address manufacturer)
-  - Can be applied only by the vendor or partnered manufacturer
-  - Removes given manufacturer from this contract's manufacturers[]
-  - Removes this contract's id from manufacturer's vendors[]
+- acceptPartnership (address partner)
+
+- declinePartnership (address partner)
+
+- revertPartnership (address partner)
+
+- cancelPartnership (address partner)
 
 - fromManufacturer (address manufacturer, address item)
   - Can only be applied by the vendor
@@ -162,34 +157,22 @@ contract ServiceCenter {
 - physicalAddress         (string)              - Physical address of the service center
 - registrationNumber      (string)              - Registration number of the service center
 - manufacturers           ([address])           - manufacturers that are in partnership
-- pendingManufacturers    ([address])           - manufacturers that request partnership
+- receivedPatnerships     ([address])           - manufacturers that requested partnership
+- requestedPatnerships    ([address])           - manufacterers that were requested partnership
 - pendingItems            ([address])           - items that are not yet processed
 
-- constructor (string name, string physicalAddress, string registrationNumber)
-  - Constructs the contract with given name, physical address and registration number of the service center
+- constructor (address owner, string name, string physicalAddress, string registrationNumber)
+  - Constructs the contract with given owner, name, physical address and registration number of the service center
   - Sets the address of the creator as ownerID upon creation
 
-- addManufacturer (address manufacturer)
-  - Can only be applied by the service center
-  - Request a partnership with given manufacturer
+- requestPartnership (address partner)
 
-- removeManufacturer (address manufacturer)
-  -
-  - Removes given manufacturer from this contract's manufacturers[]
-  - Removes this contract's id from manufacturer's serviceCenters[]
+- acceptPartnership (address partner)
 
-- constructor (string name, string physicalAddress, string registrationNumber)
-  - Constructs the contract with given name, physical address and registration number of the service center
-  - Sets the address of the creator as ownerID upon creation
+- declinePartnership (address partner)
 
-- addManufacturer (address manufacturer)
-  - Can be applied only by the service center
-  - Requests partnership with given manufacturer
+- revertPartnership (address partner)
 
-- removeManufacturer (address manufacturer)
-  - Can be applied only by the service center or partnered manufacturer
-  - Removes given manufacturer from this contract's manufacturers[]
-  - Removes this contract's id from manufacturer's vendors[]
-
+- cancelPartnership (address partner)
 }
 ```
