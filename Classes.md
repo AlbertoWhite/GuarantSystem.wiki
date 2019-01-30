@@ -1,6 +1,3 @@
-
-![Diagram](https://github.com/AlbertoWhite/GuarantSystem/blob/develop/blockchain/Diagram.png)
-
 ```
 Data types:
 - address - address in blockchain
@@ -8,6 +5,13 @@ Data types:
 - string - text data
 - uint - unsigned integer (positive integers)
 - uint (time) - number of seconds from 01.01.1970 (standard way of keeping track of time)
+- ContractType
+  - NON_AUTHORIZED
+  - ITEM
+  - USER
+  - MANUFACTURER
+  - VENDOR
+  - SERVICE_CENTER
 - Status
   - Normal
   - On Service
@@ -19,6 +23,29 @@ Data types:
   - Changed Owner
   - Service
   - Return
+```
+
+```
+contract Main {
+- registerUser () -> address user
+  - Creates User contract, sets it's ownerID as the address of the requester
+  - Returns contract's address
+
+- registerManufacturer (string name, string physicalAddress, string registrationNumber) -> address manufacturer
+  - Creates Manufacturer contract, sets it's ownerID as the address of the requester
+  - Fills name, physicalAddress and registrationNumber of the contract
+  - Returns contract's address
+
+- registerVendor (string name, string physicalAddress, string registrationNumber) -> address vendor
+  - Creates Vendor contract, sets it's ownerID as the address of the requester
+  - Fills name, physicalAddress and registrationNumber of the contract
+  - Returns contract's address
+
+- registerServiceCenter (string name, string physicalAddress, string registrationNumber) -> address serviceCenter
+  - Creates ServiceCenter contract, sets it's ownerID as the address of the requester
+  - Fills name, physicalAddress and registrationNumber of the contract
+  - Returns contract's address
+}
 ```
 
 ```
