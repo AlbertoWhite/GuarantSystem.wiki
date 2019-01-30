@@ -84,20 +84,20 @@
 ### Страница производителя
 * /players/manufacturer/:id
 * /players/manufacturer.html
-* на этой странице списки производителя и его остальная инфа. 
-* vars: manufacterer
+* на этой странице списки производителя в том же формате, что на главной странице (ссылка-наименование, физ. адрес и регистрационный номер) и его остальная инфа. 
+* vars: manufacterer (у него есть массив listOfpendingItems[], listOfVendors[], listOfServiceCenters[])
 
 ### Страница продавца
 * /players/vendor/:id
 * /players/vendor.html
-* на этой странице списки продавца и его остальная инфа. 
-* vars: vendor
+* на этой странице списки продавца в том же формате, что на главной странице (ссылка-наименование, физ. адрес и регистрационный номер) и его остальная инфа . 
+* vars: vendor (у него есть listOfManufacterer[], listOfpendingItems)
 
 ### Страница сервис-центра
 * /players/serviceCenter/:id
 * /players/serviceCenter.html
-* на этой странице списки сервис-центра и его остальная инфа. 
-* vars: serviceCenter
+* на этой странице списки сервис-центра  в том же формате, что на главной странице (ссылка-наименование, физ. адрес и регистрационный номер) и его остальная инфа. 
+* vars: serviceCenter ( у него есть listOfpendingItems[], listOfManufacterer[])
 
 ### Добавление товара
 * method: POST
