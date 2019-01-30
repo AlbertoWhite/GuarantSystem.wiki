@@ -13,16 +13,16 @@ Data types:
   - VENDOR
   - SERVICE_CENTER
 - enum Status
-  - Normal
-  - On Service
-  - Defected
-  - Returned
+  - NORMAL
+  - ON_SERVICE
+  - DEFECTED
+  - RETURNED
 - enum Action
-  - Creation
-  - Transfer
-  - Changed Owner
-  - Service
-  - Return
+  - CREATION
+  - TRANSFER
+  - CHANGED_OWNER
+  - SERVICE
+  - RETURN
 ```
 
 ```
@@ -66,14 +66,6 @@ contract Item {
 - constructor (string serial, string info, uint warrantyPeriod, string warrantyTerms)
   - Constructs the contract with given serial number, information about the item, warranty period and warranty terms of the item
   - Sets the address of the creator as manufacturerID upon creation
-
-- changeOwner (address)
-  - Can only be completed with both sides consent
-  - Requests change of the owner of the item
-
-- log (Action)
-  - logs action in the history
-  - changes status of the item based on the last action
 }
 ```
 
@@ -109,11 +101,6 @@ contract Manufacturer {
 - revertPartnership (address partner)
 
 - cancelPartnership (address partner)
-
-- toVendor (address vendor, address item)
-  - Can only be applied by the manufacturer
-  - Requests a transfer of given item to given vendor
-  - Sets sellerID of the item to the address of the vendor
 }
 ```
 
@@ -142,10 +129,6 @@ contract Vendor {
 - revertPartnership (address partner)
 
 - cancelPartnership (address partner)
-
-- fromManufacturer (address manufacturer, address item)
-  - Can only be applied by the vendor
-  - Requests a recieval of given item by the given manufacturer
 }
 ```
 
