@@ -105,9 +105,9 @@ route: /players/signin
 * view: /players/signin.html
 
 ### Регистрация
-*route: /players/signup
-*view: players/signup.html
-*через форму передается owner, name, physicalAddress, registrationNumber
+* route: /players/signup
+* view: players/signup.html
+* через форму передается owner, name, physicalAddress, registrationNumber
 
 ### Добавление товара
 * method: POST
