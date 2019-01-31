@@ -99,6 +99,16 @@
 * на этой странице списки сервис-центра  в том же формате, что на главной странице (ссылка-наименование, физ. адрес и регистрационный номер) и его остальная инфа. 
 * vars: serviceCenter ( у него есть listOfpendingItems[], listOfManufacterer[])
 
+### Вход
+*также как у user, просто по id вход
+route: /players/signin
+*view: /players/signin.html
+
+### Регистрация
+*route: /players/signup
+*view: players/signup.html
+*через форму передается owner, name, physicalAddress, registrationNumber
+
 ### Добавление товара
 * method: POST
 * /players/manufacturer/:man_id/create
