@@ -128,48 +128,49 @@ route: /players/signin
 * с сервера передается его список товаров listOfpendingItems[] 
 
 ### Для продавца
-### @ Запросы на добавление в партнеры
+### @ # Запросы на добавление в партнеры
 * /players/vendor/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### @ Список партнеров
+### @ # Список партнеров
 * /players/vendor/partners/list
 * передается с сервера listOfManufacterer[]
 
-### @ Список товаров
+### @ # Список товаров
 * /players/vendor/In
 * эта страница открывается первой при авторизации
 
 
 ### Для производителя
-### @ Запросы на добавление в партнеры
+### @ # Запросы на добавление в партнеры
 * /players/manufacturer/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### @ Список партнеров
+### @ # Список партнеров
 * /players/manufacturer/partners/list
 * передается с сервера listOfVendors[], listOfServiceCenters[]
 
-### @ Список товаров
+### @ # Список товаров
 * /players/manufacturer/In
 * эта страница открывается первой при авторизации
 
 ### @ Создание новой гарантии
 * /players/manufacturer/makeGuarantee
 * Создает гарантию, передает на сервер serial, info, warrantyPeriod, warrantyTerms
+
 ### Для Сервис-центра
-### @ Запросы на добавление в партнеры
+### @ # Запросы на добавление в партнеры
 * /players/serviceCenter/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### @ Список партнеров
+### @ # Список партнеров
 * /players/serviceCenter/partners/list
 * передается с сервера listOfManufacturers[]
 
-### @ Список товаров
+### @ # Список товаров
 * /players/serviceCenter/In
 * эта страница открывается первой при авторизации
 
