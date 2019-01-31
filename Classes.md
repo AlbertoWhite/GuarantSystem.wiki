@@ -50,18 +50,18 @@ contract Main {
 
 ```
 contract Item {
-- id              (address)       - address of this contract
-- ownerID         (address)       - private address of the owner of the item
-- serial          (string)        - serial number of the item
-- info            (string)        - information about the item (model, characteristics, etc.)
-- manufacturerID  (address)       - address of the manufacturer's contract
-- vendorID        (address)       - address of the vendor's contract
-- created         (uint (time))   - time of creation of the item
-- warrantyPeriod  (uint (time))   - warranty duration
-- warrantyTerms   (string)        - terms (conditions) of the warranty for the item
-- activated       (uint (time))   - time of activation of the warranty
-- status          (Status)        - status of the item
-- history         ([Action])      - history of the item
+- id              (address)           - address of this contract
+- ownerID         (address (private)) - private address of the owner of the item
+- serial          (string)            - serial number of the item
+- info            (string)            - information about the item (model, characteristics, etc.)
+- manufacturerID  (address)           - address of the manufacturer's contract
+- vendorID        (address)           - address of the vendor's contract
+- created         (uint (time))       - time of creation of the item
+- warrantyPeriod  (uint (time))       - warranty duration
+- warrantyTerms   (string)            - terms (conditions) of the warranty for the item
+- activated       (uint (time))       - time of activation of the warranty
+- status          (Status)            - status of the item
+- history         ([Action])          - history of the item
 
 - constructor (string serial, string info, uint warrantyPeriod, string warrantyTerms)
   - Constructs the contract with given serial number, information about the item, warranty period and warranty terms of the item
@@ -82,6 +82,14 @@ contract Item {
 - activateWarranty ()
   - Sets "activated" of the item as current time
     - Can only be applied once by the manufacturer or vendor
+}
+```
+
+```
+TODO
+contract User {
+- id              (address)           - address of this contract
+- ownerID         (address (private)) - private address of the owner of the item
 }
 ```
 
