@@ -100,9 +100,9 @@
 * vars: serviceCenter ( у него есть listOfpendingItems[], listOfManufacterer[])
 
 ### Вход
-*также как у user, просто по id вход
+* также как у user, просто по id вход
 route: /players/signin
-*view: /players/signin.html
+* view: /players/signin.html
 
 ### Регистрация
 *route: /players/signup
