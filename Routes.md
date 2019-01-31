@@ -128,12 +128,12 @@ route: /players/signin
 * с сервера передается его список товаров listOfpendingItems[] 
 
 ### Для продавца
-### Запросы на добавление в партнеры
+### @ Запросы на добавление в партнеры
 * /players/vendor/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### Список партнеров
+### @ Список партнеров
 * /players/vendor/partners/list
 * передается с сервера listOfManufacterer[]
 
