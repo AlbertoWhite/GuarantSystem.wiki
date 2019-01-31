@@ -112,18 +112,18 @@ route: /players/signin
 //-------ниже все, по-хорошему, должны быть авторизованы-----------------------
 
 ### Страница авторизованного производителя
-* route: /players/manufactererIn.html
-* view: players/manufactererIn
+* route: /players/manufacterer/In
+* view: players/manufactererIn.html
 * с сервера передается его список товаров listOfpendingItems[], список партнеров-продавцов listOfVendors[] 
 
 ### Страница авторизованного продавца
-* route: /players/vendorIn.html
-* view: players/vendorIn
+* route: /players/vendor/In
+* view: players/vendorIn.html
 * с сервера передается его список товаров listOfpendingItems[], список пользователей listOfUsers[]
 
 ### Страница авторизованного сервис-центра
-* route: /players/serviceCenterIn.html
-* view: players/serviceCenterIn
+* route: /players/serviceCenter/In
+* view: players/serviceCenterIn.html
 * с сервера передается его список товаров listOfpendingItems[] 
 
 
