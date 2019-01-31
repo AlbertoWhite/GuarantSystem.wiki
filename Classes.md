@@ -66,6 +66,18 @@ contract Item {
 - constructor (string serial, string info, uint warrantyPeriod, string warrantyTerms)
   - Constructs the contract with given serial number, information about the item, warranty period and warranty terms of the item
   - Sets the address of the creator as manufacturerID upon creation
+
+- setVendor (address vendor)
+  - Sets vendorID as vendor
+  - Can only be applied once by the manufacturer
+
+- setOwner (address user)
+  - Sets ownerID as user
+  - Can only be applied once by the vendor
+
+- changeOwner (address user)
+  - Changes ownerID to user
+  - Can only be applied by the owner
 }
 ```
 
@@ -101,6 +113,10 @@ contract Manufacturer {
 - revertPartnership (address partner)
 
 - cancelPartnership (address partner)
+
+- setVendorToItem (address vendor, address item)
+  - Sets vendorID of the item to vendor
+  - Can only be applied once
 }
 ```
 
@@ -129,6 +145,10 @@ contract Vendor {
 - revertPartnership (address partner)
 
 - cancelPartnership (address partner)
+
+- setOwnerToItem (address user, address item)
+  - Sets ownerID of the item as user
+  - Can only be applied once
 }
 ```
 
