@@ -156,6 +156,9 @@ route: /players/signin
 * /players/manufacturer/In
 * эта страница открывается первой при авторизации
 
+### Создание новой гарантии
+* /players/manufacturer/makeGuarantee
+* Создает гарантию, передает на сервер serial, info, warrantyPeriod, warrantyTerms
 ### Для Сервис-центра
 ### Запросы на добавление в партнеры
 * /players/manufacturer/requests/list.html
