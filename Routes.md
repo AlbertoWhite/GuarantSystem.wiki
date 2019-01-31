@@ -143,12 +143,12 @@ route: /players/signin
 
 
 ### Для производителя
-### Запросы на добавление в партнеры
+### @ Запросы на добавление в партнеры
 * /players/manufacturer/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### Список партнеров
+### @ Список партнеров
 * /players/manufacturer/partners/list
 * передается с сервера listOfVendors[], listOfServiceCenters[]
 
@@ -160,12 +160,12 @@ route: /players/signin
 * /players/manufacturer/makeGuarantee
 * Создает гарантию, передает на сервер serial, info, warrantyPeriod, warrantyTerms
 ### Для Сервис-центра
-### Запросы на добавление в партнеры
-* /players/manufacturer/requests/list.html
+### @ Запросы на добавление в партнеры
+* /players/serviceCenter/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### Список партнеров
+### @ Список партнеров
 * /players/serviceCenter/partners/list
 * передается с сервера listOfManufacturers[]
 
