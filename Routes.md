@@ -107,8 +107,26 @@ route: /players/signin
 ### Регистрация
 * route: /players/signup
 * view: players/signup.html
-* через форму передается owner, name, physicalAddress, registrationNumber
+* через форму передается owner, name, physicalAddress, registrationNumber, type (manufacterer/vendor/serviceCenter)
 
+### Страница авторизованного производителя
+* route: /players/manufactererIn.html
+* view: players/manufactererIn
+* с сервера передается его список товаров listOfpendingItems[], список партнеров-продавцов listOfVendors[] 
+
+### Страница авторизованного продавца
+* route: /players/vendorIn.html
+* view: players/vendorIn
+* с сервера передается его список товаров listOfpendingItems[], список пользователей listOfUsers[]
+
+### Страница авторизованного сервис-центра
+* route: /players/serviceCenterIn.html
+* view: players/serviceCenterIn
+* с сервера передается его список товаров listOfpendingItems[] 
+
+
+
+-----------------дальше непроверенная устаревшая инфа----------------------------
 ### Добавление товара
 * method: POST
 * /players/manufacturer/:man_id/create
