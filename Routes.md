@@ -109,6 +109,8 @@ route: /players/signin
 * view: players/signup.html
 * через форму передается owner, name, physicalAddress, registrationNumber, type (manufacterer/vendor/serviceCenter)
 
+//-------ниже все, по-хорошему, должны быть авторизованы-----------------------
+
 ### Страница авторизованного производителя
 * route: /players/manufactererIn.html
 * view: players/manufactererIn
