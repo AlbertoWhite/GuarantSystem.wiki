@@ -4,13 +4,13 @@
 
 ## Основное для пользователя
 
-### @ Главная
+### @ # Главная
 * routes: /
 * views: index.html
 * vars:
 * главная страница, вход и регистрация
 
-### @ Регистрация
+### @ # Регистрация
 1. GET
 * route: /signup
 * view: signup
@@ -23,7 +23,7 @@
 * method: POST
 * redirect: /guarantee/list
 
-### @ Вход
+### @ # Вход
 1. GET
 * route: /signin
 * view: /signin.html
@@ -47,25 +47,25 @@
 - дальше для всех путей для пользователя требуется проверка авторизации
 
 
-### @ Список гарантий
+### @ # Список гарантий
 * /guarantee/list
 * /guarantee/list.html
 * vars: guaranteeList
 * получает адрес/ключ акаунта из бд, делает запрос через web3, в шаблон передается полный список гарантий и обрабатывается
 
-### @ Информация о гарантии (товаре)
+### @ # Информация о гарантии (товаре)
 * /guarantee/info/:gid
 * /guarantee/info.html
 * vars: guarantee
 * получает адрес/ключ акаунта из бд, делает запрос через web3, в шаблон передается информация о конкретной гарантии
 
-### @ Список запросов
+### @ # Список запросов
 * /requests/list
 * /requests/list.html
 * vars: listOfRequests
 * по аналогии с предыдущим)
 
-### @ Подтверждение запроса
+### @ # Подтверждение запроса
 * /requests/apply/:reqId
 * view: -
 * method: POST
@@ -75,36 +75,36 @@
 
 ## Производители, продавцы, сервисы
 
-### @ Основная
+### @ # Основная
 * /players/
 * /players/index.html
 * vars: listOfManufacterer, listOfVendors, listOfServiceCenters
 * списки производителей, продавцов и сервисов, если ткнуть на одного из них, то открывается его страница со всякимим списками, что у него есть и остальной инфой.
 
-### @ Страница производителя
+### @ # Страница производителя
 * /players/manufacturer/:id
 * /players/manufacturer.html
 * на этой странице списки производителя в том же формате, что на главной странице (ссылка-наименование, физ. адрес и регистрационный номер) и его остальная инфа. 
 * vars: manufacterer (у него есть массив listOfpendingItems[], listOfVendors[], listOfServiceCenters[])
 
-### @ Страница продавца
+### @ # Страница продавца
 * /players/vendor/:id
 * /players/vendor.html
 * на этой странице списки продавца в том же формате, что на главной странице (ссылка-наименование, физ. адрес и регистрационный номер) и его остальная инфа . 
 * vars: vendor (у него есть listOfManufacterer[], listOfpendingItems)
 
-### @ Страница сервис-центра
+### @ # Страница сервис-центра
 * /players/serviceCenter/:id
 * /players/serviceCenter.html
 * на этой странице списки сервис-центра  в том же формате, что на главной странице (ссылка-наименование, физ. адрес и регистрационный номер) и его остальная инфа. 
 * vars: serviceCenter ( у него есть listOfpendingItems[], listOfManufacterer[])
 
-### @ Вход
+### @ # Вход
 * также как у user, просто по id вход
 route: /players/signin
 * view: /players/signin.html
 
-### @ Регистрация
+### @ # Регистрация
 * route: /players/signup
 * view: players/signup.html
 * через форму передается publicKey, name, physicalAddress, registrationNumber, type (manufacterer/vendor/serviceCenter)
