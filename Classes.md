@@ -1,3 +1,8 @@
+How to:
+1) Deploy Main contract.
+2) User Main.registerUser(), Main.registerManufacturer(), Main.registerVendor(), Main.registerServiceCenter() to register according accounts. These functions will return addresses of the created accounts.
+3) Use given addresses to manipulate accounts.
+
 ```
 Data types:
 - address - address in blockchain
