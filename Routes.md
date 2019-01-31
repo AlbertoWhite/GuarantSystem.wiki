@@ -107,7 +107,7 @@ route: /players/signin
 ### Регистрация
 * route: /players/signup
 * view: players/signup.html
-* через форму передается owner, name, physicalAddress, registrationNumber, type (manufacterer/vendor/serviceCenter)
+* через форму передается publicKey, name, physicalAddress, registrationNumber, type (manufacterer/vendor/serviceCenter)
 
 
 //-------ниже все, по-хорошему, должны быть авторизованы-----------------------
