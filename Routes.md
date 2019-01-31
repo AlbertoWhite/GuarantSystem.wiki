@@ -112,17 +112,17 @@ route: /players/signin
 
 //-------ниже все, по-хорошему, должны быть авторизованы-----------------------
 
-### Страница авторизованного производителя
+### @ Страница авторизованного производителя
 * route: /players/manufacterer/In
 * view: players/manufactererIn.html
 * с сервера передается его список товаров listOfpendingItems[], список партнеров-продавцов listOfVendors[] 
 
-### Страница авторизованного продавца
+### @ Страница авторизованного продавца
 * route: /players/vendor/In
 * view: players/vendorIn.html
 * с сервера передается его список товаров listOfpendingItems[], список пользователей listOfUsers[]
 
-### Страница авторизованного сервис-центра
+### @ Страница авторизованного сервис-центра
 * route: /players/serviceCenter/In
 * view: players/serviceCenterIn.html
 * с сервера передается его список товаров listOfpendingItems[] 
@@ -137,7 +137,7 @@ route: /players/signin
 * /players/vendor/partners/list
 * передается с сервера listOfManufacterer[]
 
-### Список товаров
+### @ Список товаров
 * /players/vendor/In
 * эта страница открывается первой при авторизации
 
@@ -152,7 +152,7 @@ route: /players/signin
 * /players/manufacturer/partners/list
 * передается с сервера listOfVendors[], listOfServiceCenters[]
 
-### Список товаров
+### @ Список товаров
 * /players/manufacturer/In
 * эта страница открывается первой при авторизации
 
@@ -169,29 +169,29 @@ route: /players/signin
 * /players/serviceCenter/partners/list
 * передается с сервера listOfManufacturers[]
 
-### Список товаров
+### @ Список товаров
 * /players/serviceCenter/In
 * эта страница открывается первой при авторизации
 
 -----------------дальше непроверенная устаревшая инфа----------------------------
-### Добавление товара
+### @ Добавление товара
 * method: POST
 * /players/manufacturer/:man_id/create
 * redirect: /players/manufacturer/:man_id
 * через веб3 добавляет гарантию
 
-### Страница продавца
+### @ Страница продавца
 * /players/seller/:seller_id
 * /players/seller.html
 * выдает список товаров для продажи в виде таблицы: информация о товаре, продать. В столбце продать находится форма где указывается логин пользователя, форма отправляет POST запрос на /players/seller/:seller_id/sell с данными: login (логин пользователя), item_id (скрытый <input type="hidden" value="item_id" со значением item_id)
 
-### Обработка продажи
+### @ Обработка продажи
 * method: POST
 * /players/seller/:man_id/sell
 * redirect: /players/seller/:man_id
 * продает используя web3
 
-### Страница сервис центра 
+### @ Страница сервис центра 
 * /players/service/:service_id
 * /players/service.html
 * список устройств в ремонте, форма для запроса на ремонт, форма у каждого устройства для возвращения.
