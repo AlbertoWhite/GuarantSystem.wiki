@@ -109,6 +109,7 @@ route: /players/signin
 * view: players/signup.html
 * через форму передается owner, name, physicalAddress, registrationNumber, type (manufacterer/vendor/serviceCenter)
 
+
 //-------ниже все, по-хорошему, должны быть авторизованы-----------------------
 
 ### Страница авторизованного производителя
@@ -126,7 +127,48 @@ route: /players/signin
 * view: players/serviceCenterIn.html
 * с сервера передается его список товаров listOfpendingItems[] 
 
+### Для продавца
+### Запросы на добавление в партнеры
+* /players/vendor/requests/list.html
+* передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
+* просмотр исходящих и входящих запросов, последние можно принять
 
+### Список партнеров
+* /players/vendor/partners/list
+* передается с сервера listOfManufacterer[]
+
+### Список товаров
+* /players/vendor/In
+* эта страница открывается первой при авторизации
+
+
+### Для производителя
+### Запросы на добавление в партнеры
+* /players/manufacturer/requests/list.html
+* передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
+* просмотр исходящих и входящих запросов, последние можно принять
+
+### Список партнеров
+* /players/manufacturer/partners/list
+* передается с сервера listOfVendors[], listOfServiceCenters[]
+
+### Список товаров
+* /players/manufacturer/In
+* эта страница открывается первой при авторизации
+
+### Для Сервис-центра
+### Запросы на добавление в партнеры
+* /players/manufacturer/requests/list.html
+* передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
+* просмотр исходящих и входящих запросов, последние можно принять
+
+### Список партнеров
+* /players/serviceCenter/partners/list
+* передается с сервера listOfManufacturers[]
+
+### Список товаров
+* /players/serviceCenter/In
+* эта страница открывается первой при авторизации
 
 -----------------дальше непроверенная устаревшая инфа----------------------------
 ### Добавление товара
