@@ -89,7 +89,7 @@ contract Item {
 TODO
 contract User {
 - id              (address)           - address of this contract
-- ownerID         (address (private)) - private address of the owner of the item
+- ownerID         (address (private)) - private address of the owner of the account
 }
 ```
 
