@@ -78,6 +78,10 @@ contract Item {
 - changeOwner (address user)
   - Changes ownerID to user
   - Can only be applied by the owner
+
+- activateWarranty ()
+  - Sets "activated" of the item as current time
+    - Can only be applied once by the manufacturer or vendor
 }
 ```
 
@@ -117,6 +121,10 @@ contract Manufacturer {
 - setVendorToItem (address vendor, address item)
   - Sets vendorID of the item to vendor
   - Can only be applied once
+
+- activateWarranty (address item)
+  - Sets "activated" of the item as current time
+    - Can only be applied once by the manufacturer or vendor
 }
 ```
 
@@ -149,6 +157,10 @@ contract Vendor {
 - setOwnerToItem (address user, address item)
   - Sets ownerID of the item as user
   - Can only be applied once
+
+- activateWarranty (address item)
+  - Sets "activated" of the item as current time
+    - Can only be applied once by the manufacturer or vendor
 }
 ```
 
