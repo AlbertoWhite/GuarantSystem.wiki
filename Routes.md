@@ -146,7 +146,7 @@
 
 ### @ # Список партнеров
 * @ /players/vendor/partners/list
-* передается с сервера listOfManufacterer[]
+* @ передается с сервера listOfManufacterer[]
 
 ### @ # Список товаров
 * @ /players/vendor/In
@@ -177,7 +177,7 @@
 
 ### @ # Список партнеров
 * @ /players/manufacturer/partners/list
-* передается с сервера listOfVendors[], listOfServiceCenters[]
+* @ передается с сервера listOfVendors[], listOfServiceCenters[]
 
 ### @ # Список товаров
 * @ /players/manufacturer/In
@@ -212,7 +212,7 @@
 
 ### @ # Список партнеров
 * @ /players/serviceCenter/partners/list
-* передается с сервера listOfManufacturers[]
+* @ передается с сервера listOfManufacturer[]
 
 ### @ # Список товаров
 * @ /players/serviceCenter/In
