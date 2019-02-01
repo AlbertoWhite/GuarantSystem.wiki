@@ -157,11 +157,11 @@
 * /players/vendor/partners/addPartners.html
 * С сервера передается listOfManufacterer - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
-### Отправка запроса
-* /players/vendor/partners/addPartners/apply/:reqId
+### @ Отправка запроса
+* @ /players/vendor/partners/addPartners/apply/:reqId
 * view: -
 * method: POST
-* redirect: /players/vendor/partners/addPartners
+* @ redirect: /players/vendor/partners/addPartners
 
 ### Для производителя
 ### @ # Запросы на добавление в партнеры
@@ -192,11 +192,11 @@
 * /players/manufacturer/partners/addPartners
 * С сервера передается listOfVendors[], listOfServiceCenters[] - список всех продавцов и сервис-центров, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
-### Отправка запроса
-* /players/manufacturer/partners/addPartners/apply/:reqId
+### @ Отправка запроса
+* @ /players/manufacturer/partners/addPartners/apply/:reqId
 * view: -
 * method: POST
-* redirect: /players/manufacturer/partners/addPartners
+* @ redirect: /players/manufacturer/partners/addPartners
 
 ### Для Сервис-центра
 ### @ # Запросы на добавление в партнеры
@@ -223,11 +223,11 @@
 * /players/serviceCenter/partners/addPartners
 * С сервера передается listOfManufacturers[] - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
-### Отправка запроса
-* /players/manufacturer/partners/addPartners/apply/:reqId
+### @ Отправка запроса
+* @ /players/serviceCenter/partners/addPartners/apply/:reqId
 * view: -
 * method: POST
-* redirect: /players/manufacturer/partners/addPartners
+* @ redirect: /players/serviceCenter/partners/addPartners
 
 -----------------дальше непроверенная устаревшая инфа----------------------------
 ### @ Добавление товара
