@@ -64,13 +64,13 @@
 ### @ # Список запросов
 * @ /requests/list
 * /requests/list.html
-* vars: listOfRequests
+* @ vars: listOfRequests
 * по аналогии с предыдущим)
 
 ### @ # Подтверждение запроса
 * @ /requests/apply/:reqId
 * view: -
-* method: POST
+* method: GET
 * @ redirect: /requests/list
 * производит подтверждение запроса через web3
 
@@ -135,13 +135,13 @@
 ### Для продавца
 ### @ # Запросы на добавление в партнеры
 * @ /players/vendor/requests/list.html
-* передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
+* @ передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
 ### @ Принятие запроса
 * @ /players/vendor/requests/apply/:reqId
 * view: -
-* method: POST
+* method: GET
 * @ redirect: /players/vendor/requests/list
 
 ### @ # Список партнеров
@@ -160,19 +160,19 @@
 ### @ Отправка запроса
 * @ /players/vendor/partners/addPartners/apply/:manufacturer._id
 * view: -
-* method: POST
+* method: GET
 * @ redirect: /players/vendor/partners/addPartners
 
 ### Для производителя
 ### @ # Запросы на добавление в партнеры
 * @ /players/manufacturer/requests/list.html
-* передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
+* @ передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
 ### @ Принятие запроса
 * @ /players/manufacturer/requests/apply/:reqId
 * view: -
-* method: POST
+* method: GET
 * @ redirect: /players/manufacturer/requests/list
 
 ### @ # Список партнеров
@@ -195,19 +195,19 @@
 ### @ Отправка запроса
 * @ /players/manufacturer/partners/addPartners/apply/:vendor._id или serviceCenter._id
 * view: -
-* method: POST
+* method: GET
 * @ redirect: /players/manufacturer/partners/addPartners
 
 ### Для Сервис-центра
 ### @ # Запросы на добавление в партнеры
 * @ /players/serviceCenter/requests/list.html
-* передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
+* @ передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
 ### @ Принятие запроса
 * @ /players/serviceCenter/requests/apply/:reqId
 * view: -
-* method: POST
+* method: GET
 * @ redirect: /players/serviceCenter/requests/list
 
 ### @ # Список партнеров
@@ -226,7 +226,7 @@
 ### @ Отправка запроса
 * @ /players/serviceCenter/partners/addPartners/apply/:manufacturer._id
 * view: -
-* method: POST
+* method: GET
 * @ redirect: /players/serviceCenter/partners/addPartners
 
 -----------------дальше непроверенная устаревшая инфа----------------------------
