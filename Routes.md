@@ -169,11 +169,11 @@
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### Принятие запроса
-* /players/manufacturer/requests/apply/:reqId
+### @ Принятие запроса
+* @ /players/manufacturer/requests/apply/:reqId
 * view: -
 * method: POST
-* redirect: /players/manufacturer/requests/list
+* @ redirect: /players/manufacturer/requests/list
 
 ### @ # Список партнеров
 * @ /players/manufacturer/partners/list
@@ -204,11 +204,11 @@
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### Принятие запроса
-* /players/serviceCenter/requests/apply/:reqId
+### @ Принятие запроса
+* @ /players/serviceCenter/requests/apply/:reqId
 * view: -
 * method: POST
-* redirect: /players/serviceCenter/requests/list
+* @ redirect: /players/serviceCenter/requests/list
 
 ### @ # Список партнеров
 * @ /players/serviceCenter/partners/list
