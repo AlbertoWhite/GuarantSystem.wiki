@@ -135,6 +135,12 @@
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
+### Принятие запроса
+* /players/vendor/requests/apply/:reqId
+* view: -
+* method: POST
+* @ redirect: /players/vendor/requests/list
+
 ### @ # Список партнеров
 * @ /players/vendor/partners/list
 * передается с сервера listOfManufacterer[]
@@ -148,11 +154,23 @@
 * /players/vendor/partners/addPartners.html
 * С сервера передается listOfManufacterer - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
+### Отправка запроса
+* @ /players/vendor/partners/addPartners/apply/:reqId
+* view: -
+* method: POST
+* @ redirect: /players/vendor/partners/addPartners
+
 ### Для производителя
 ### @ # Запросы на добавление в партнеры
 * @ /players/manufacturer/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
+
+### Принятие запроса
+* /players/manufacturer/requests/apply/:reqId
+* view: -
+* method: POST
+* @ redirect: /players/manufacturer/requests/list
 
 ### @ # Список партнеров
 * @ /players/manufacturer/partners/list
@@ -168,14 +186,26 @@
 
 ### Страница добавления новых партнеров
 * /players/manufacturer/partners/addPartners.html
-* /players/manufacturer/partners/addPartners.html
+* /players/manufacturer/partners/addPartners
 * С сервера передается listOfVendors[], listOfServiceCenters[] - список всех продавцов и сервис-центров, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
+
+### Отправка запроса
+* /players/manufacturer/partners/addPartners/apply/:reqId
+* view: -
+* method: POST
+* redirect: /players/manufacturer/partners/addPartners
 
 ### Для Сервис-центра
 ### @ # Запросы на добавление в партнеры
 * @ /players/serviceCenter/requests/list.html
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
+
+### Принятие запроса
+* /players/serviceCenter/requests/apply/:reqId
+* view: -
+* method: POST
+* redirect: /players/serviceCenter/requests/list
 
 ### @ # Список партнеров
 * @ /players/serviceCenter/partners/list
@@ -186,9 +216,15 @@
 * эта страница открывается первой при авторизации
 
 ### Страница добавления новых партнеров
-* /players/manufacturer/partners/addPartners.html
-* /players/manufacturer/partners/addPartners.html
+* /players/serviceCenter/partners/addPartners.html
+* /players/serviceCenter/partners/addPartners
 * С сервера передается listOfManufacturers[] - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
+
+### Отправка запроса
+* /players/manufacturer/partners/addPartners/apply/:reqId
+* view: -
+* method: POST
+* redirect: /players/manufacturer/partners/addPartners
 
 -----------------дальше непроверенная устаревшая инфа----------------------------
 ### @ Добавление товара
