@@ -114,17 +114,17 @@
 
 //-------ниже все, по-хорошему, должны быть авторизованы-----------------------
 
-### @ #ntt Страница авторизованного производителя
+### @ # Страница авторизованного производителя
 * @ route: /players/manufacterer/In
 * view: players/manufactererIn.html
 * с сервера передается его список товаров listOfpendingItems[], список партнеров-продавцов listOfVendors[] 
 
-### @ #ntt Страница авторизованного продавца
+### @ # Страница авторизованного продавца
 * @ route: /players/vendor/In
 * view: players/vendorIn.html
 * с сервера передается его список товаров listOfpendingItems[], список пользователей listOfUsers[]
 
-### @ #ntt Страница авторизованного сервис-центра
+### @ # Страница авторизованного сервис-центра
 * @ route: /players/serviceCenter/In
 * view: players/serviceCenterIn.html
 * с сервера передается его список товаров listOfpendingItems[] 
@@ -139,7 +139,7 @@
 * /players/vendor/requests/apply/:reqId
 * view: -
 * method: POST
-* @ redirect: /players/vendor/requests/list
+* redirect: /players/vendor/requests/list
 
 ### @ # Список партнеров
 * @ /players/vendor/partners/list
@@ -155,10 +155,10 @@
 * С сервера передается listOfManufacterer - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### Отправка запроса
-* @ /players/vendor/partners/addPartners/apply/:reqId
+* /players/vendor/partners/addPartners/apply/:reqId
 * view: -
 * method: POST
-* @ redirect: /players/vendor/partners/addPartners
+* redirect: /players/vendor/partners/addPartners
 
 ### Для производителя
 ### @ # Запросы на добавление в партнеры
@@ -170,7 +170,7 @@
 * /players/manufacturer/requests/apply/:reqId
 * view: -
 * method: POST
-* @ redirect: /players/manufacturer/requests/list
+* redirect: /players/manufacturer/requests/list
 
 ### @ # Список партнеров
 * @ /players/manufacturer/partners/list
