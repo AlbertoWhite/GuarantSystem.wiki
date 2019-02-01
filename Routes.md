@@ -117,19 +117,19 @@
 ### @ # Страница авторизованного производителя
 * @ route: /players/manufacterer/In
 * view: players/manufactererIn.html
-* с сервера передается его список товаров listOfpendingItems[], список партнеров-продавцов listOfVendors[] 
+* @ с сервера передается его список товаров listOfpendingItems[], список партнеров-продавцов listOfVendors[] 
 * Серверу передается vendor, pendingItem._id
 
 ### @ # Страница авторизованного продавца
 * @ route: /players/vendor/In
 * view: players/vendorIn.html
-* с сервера передается его список товаров listOfpendingItems[], список пользователей listOfUsers[]
+* @ с сервера передается его список товаров listOfpendingItems[], список пользователей listOfUsers[]
 * Серверу передается user, pendingItem._id
 
 ### @ # Страница авторизованного сервис-центра
 * @ route: /players/serviceCenter/In
 * view: players/serviceCenterIn.html
-* с сервера передается его список товаров listOfpendingItems[] 
+* @ с сервера передается его список товаров listOfpendingItems[] 
 
 
 ### Для продавца
