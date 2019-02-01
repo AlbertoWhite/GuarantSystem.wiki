@@ -152,10 +152,10 @@
 * @ /players/vendor/In
 * эта страница открывается первой при авторизации
 
-### Страница добавления новых партнеров
+### @ Страница добавления новых партнеров
+* @ /players/vendor/partners/addPartners.html
 * /players/vendor/partners/addPartners.html
-* /players/vendor/partners/addPartners.html
-* С сервера передается listOfManufacterer - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
+* @ С сервера передается listOfManufacterer - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### @ Отправка запроса
 * @ /players/vendor/partners/addPartners/apply/:reqId
@@ -187,10 +187,10 @@
 * @ /players/manufacturer/makeGuarantee
 * Создает гарантию, передает на сервер serial, info, warrantyPeriod, warrantyTerms
 
-### Страница добавления новых партнеров
-* /players/manufacturer/partners/addPartners.html
+### @ Страница добавления новых партнеров
+* @ /players/manufacturer/partners/addPartners.html
 * /players/manufacturer/partners/addPartners
-* С сервера передается listOfVendors[], listOfServiceCenters[] - список всех продавцов и сервис-центров, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
+* @ С сервера передается listOfVendors[], listOfServiceCenters[] - список всех продавцов и сервис-центров, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### @ Отправка запроса
 * @ /players/manufacturer/partners/addPartners/apply/:reqId
@@ -218,10 +218,10 @@
 * @ /players/serviceCenter/In
 * эта страница открывается первой при авторизации
 
-### Страница добавления новых партнеров
-* /players/serviceCenter/partners/addPartners.html
+### @ Страница добавления новых партнеров
+* @ /players/serviceCenter/partners/addPartners.html
 * /players/serviceCenter/partners/addPartners
-* С сервера передается listOfManufacturers[] - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
+* @ С сервера передается listOfManufacturers[] - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### @ Отправка запроса
 * @ /players/serviceCenter/partners/addPartners/apply/:reqId
