@@ -143,6 +143,10 @@
 * @ /players/vendor/In
 * эта страница открывается первой при авторизации
 
+### Страница добавления новых партнеров
+* /players/vendor/partners/addPartners.html
+* /players/vendor/partners/addPartners.html
+* С сервера передается listOfManufacterer - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### Для производителя
 ### @ # Запросы на добавление в партнеры
@@ -162,6 +166,11 @@
 * @ /players/manufacturer/makeGuarantee
 * Создает гарантию, передает на сервер serial, info, warrantyPeriod, warrantyTerms
 
+### Страница добавления новых партнеров
+* /players/manufacturer/partners/addPartners.html
+* /players/manufacturer/partners/addPartners.html
+* С сервера передается listOfVendors[], listOfServiceCenters[] - список всех продавцов и сервис-центров, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
+
 ### Для Сервис-центра
 ### @ # Запросы на добавление в партнеры
 * @ /players/serviceCenter/requests/list.html
@@ -175,6 +184,11 @@
 ### @ # Список товаров
 * @ /players/serviceCenter/In
 * эта страница открывается первой при авторизации
+
+### Страница добавления новых партнеров
+* /players/manufacturer/partners/addPartners.html
+* /players/manufacturer/partners/addPartners.html
+* С сервера передается listOfManufacturers[] - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 -----------------дальше непроверенная устаревшая инфа----------------------------
 ### @ Добавление товара
