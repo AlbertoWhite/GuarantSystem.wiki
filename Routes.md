@@ -138,11 +138,11 @@
 * передается с сервера listofReceivedPartnerships[], listofRequestedPartnerships[]
 * просмотр исходящих и входящих запросов, последние можно принять
 
-### Принятие запроса
-* /players/vendor/requests/apply/:reqId
+### @ Принятие запроса
+* @ /players/vendor/requests/apply/:reqId
 * view: -
 * method: POST
-* redirect: /players/vendor/requests/list
+* @ redirect: /players/vendor/requests/list
 
 ### @ # Список партнеров
 * @ /players/vendor/partners/list
