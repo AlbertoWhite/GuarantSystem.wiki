@@ -158,7 +158,7 @@
 * @ С сервера передается listOfManufacterer - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### @ Отправка запроса
-* @ /players/vendor/partners/addPartners/apply/:reqId
+* @ /players/vendor/partners/addPartners/apply/:manufacturer._id
 * view: -
 * method: POST
 * @ redirect: /players/vendor/partners/addPartners
@@ -193,7 +193,7 @@
 * @ С сервера передается listOfVendors[], listOfServiceCenters[] - список всех продавцов и сервис-центров, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### @ Отправка запроса
-* @ /players/manufacturer/partners/addPartners/apply/:reqId
+* @ /players/manufacturer/partners/addPartners/apply/:vendor._id или serviceCenter._id
 * view: -
 * method: POST
 * @ redirect: /players/manufacturer/partners/addPartners
@@ -224,7 +224,7 @@
 * @ С сервера передается listOfManufacturers[] - список всех производителей, каждого можно добавить - те отправить ему запрос на добавление в партнеры.
 
 ### @ Отправка запроса
-* @ /players/serviceCenter/partners/addPartners/apply/:reqId
+* @ /players/serviceCenter/partners/addPartners/apply/:manufacturer._id
 * view: -
 * method: POST
 * @ redirect: /players/serviceCenter/partners/addPartners
