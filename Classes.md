@@ -112,8 +112,6 @@ contract Manufacturer {
 - registrationNumber      (string)              - Registration number of the manufacturer
 - vendors                 ([address])           - vendors that are in partnership
 - serviceCenters          ([address])           - service centers that are in partnership
-- receivedPatnerships     ([address])           - vendors and service centers that requested partnership
-- requestedPatnerships    ([address])           - vendors and service centers that were requested partnership
 - pendingItems            ([address])           - items that are not yet sold
 
 - constructor (address owner, string name, string physicalAddress, string registrationNumber)
@@ -123,8 +121,6 @@ contract Manufacturer {
 - getInfo () -> (name, physicalAddress, registrationNumber)
 - getVendors () -> [address]
 - getServiceCenters() -> [address]
-- getReceivedPartnerships () -> [address]
-- getRequestedPartnerships () -> [address]
 - getPendingItems () -> [address]
 
 - createItem (string serial, string info, uint warrantyPeriod, string warrantyTerms) -> address item
@@ -161,8 +157,6 @@ contract Vendor {
 - physicalAddress         (string)              - Physical address of the vendor
 - registrationNumber      (string)              - Registration number of the vendor
 - manufacturers           ([address])           - manufacturers that are in partnership
-- receivedPatnerships     ([address])           - manufacturers that requested partnership
-- requestedPatnerships    ([address])           - manufacterers that were requested partnership
 - pendingItems            ([address])           - items that are not yet sold
 
 - constructor (address owner, string name, string physicalAddress, string registrationNumber)
@@ -171,8 +165,6 @@ contract Vendor {
 
 - getInfo () -> (name, physicalAddress, registrationNumber)
 - getManufacturers () -> [address]
-- getReceivedPartnerships () -> [address]
-- getRequestedPartnerships () -> [address]
 - getPendingItems () -> [address]
 
 - requestPartnership (address partner)
@@ -203,8 +195,6 @@ contract ServiceCenter {
 - physicalAddress         (string)              - Physical address of the service center
 - registrationNumber      (string)              - Registration number of the service center
 - manufacturers           ([address])           - manufacturers that are in partnership
-- receivedPatnerships     ([address])           - manufacturers that requested partnership
-- requestedPatnerships    ([address])           - manufacterers that were requested partnership
 - pendingItems            ([address])           - items that are not yet processed
 
 - constructor (address owner, string name, string physicalAddress, string registrationNumber)
@@ -213,8 +203,6 @@ contract ServiceCenter {
 
 - getInfo () -> (name, physicalAddress, registrationNumber)
 - getManufacturers () -> [address]
-- getReceivedPartnerships () -> [address]
-- getRequestedPartnerships () -> [address]
 - getPendingItems () -> [address]
 
 - requestPartnership (address partner)
