@@ -123,8 +123,8 @@ contract Manufacturer {
 - getInfo () -> (name, physicalAddress, registrationNumber)
 - getVendors () -> [address]
 - getServiceCenters() -> [address]
-- getPendingVendors () -> [address]
-- getPendingServiceCenters () -> [address]
+- getReceivedPartnerships () -> [address]
+- getRequestedPartnerships () -> [address]
 - getPendingItems () -> [address]
 
 - createItem (string serial, string info, uint warrantyPeriod, string warrantyTerms) -> address item
@@ -171,7 +171,8 @@ contract Vendor {
 
 - getInfo () -> (name, physicalAddress, registrationNumber)
 - getManufacturers () -> [address]
-- getPendingManufacturers () -> [address]
+- getReceivedPartnerships () -> [address]
+- getRequestedPartnerships () -> [address]
 - getPendingItems () -> [address]
 
 - requestPartnership (address partner)
@@ -212,7 +213,8 @@ contract ServiceCenter {
 
 - getInfo () -> (name, physicalAddress, registrationNumber)
 - getManufacturers () -> [address]
-- getPendingManufacturers () -> [address]
+- getReceivedPartnerships () -> [address]
+- getRequestedPartnerships () -> [address]
 - getPendingItems () -> [address]
 
 - requestPartnership (address partner)
