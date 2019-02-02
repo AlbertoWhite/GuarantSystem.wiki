@@ -98,6 +98,8 @@ contract User {
 - id              (address)           - address of this contract
 - ownerID         (address (private)) - private address of the owner of the account
 - items           ([address])         - list of items owned by the user
+
+- getItems () -> [address]
 }
 ```
 
@@ -117,6 +119,13 @@ contract Manufacturer {
 - constructor (address owner, string name, string physicalAddress, string registrationNumber)
   - Constructs the contract with given owner, name, physical address and registration number of the manufacturer
   - Sets the address of the creator as ownerID upon creation
+
+- getInfo () -> (name, physicalAddress, registrationNumber)
+- getVendors () -> [address]
+- getServiceCenters() -> [address]
+- getPendingVendors () -> [address]
+- getPendingServiceCenters () -> [address]
+- getPendingItems () -> [address]
 
 - createItem (string serial, string info, uint warrantyPeriod, string warrantyTerms) -> address item
   - Can be applied only by the owner
@@ -160,6 +169,11 @@ contract Vendor {
   - Constructs the contract with given owner, name, physical address and registration number of the vendor
   - Sets the address of the creator as ownerID upon creation
 
+- getInfo () -> (name, physicalAddress, registrationNumber)
+- getManufacturers () -> [address]
+- getPendingManufacturers () -> [address]
+- getPendingItems () -> [address]
+
 - requestPartnership (address partner)
 
 - acceptPartnership (address partner)
@@ -195,6 +209,11 @@ contract ServiceCenter {
 - constructor (address owner, string name, string physicalAddress, string registrationNumber)
   - Constructs the contract with given owner, name, physical address and registration number of the service center
   - Sets the address of the creator as ownerID upon creation
+
+- getInfo () -> (name, physicalAddress, registrationNumber)
+- getManufacturers () -> [address]
+- getPendingManufacturers () -> [address]
+- getPendingItems () -> [address]
 
 - requestPartnership (address partner)
 
