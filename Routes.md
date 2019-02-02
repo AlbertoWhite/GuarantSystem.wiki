@@ -228,28 +228,3 @@
 * view: -
 * method: GET
 * @ redirect: /players/serviceCenter/partners/addPartners
-
------------------дальше непроверенная устаревшая инфа----------------------------
-### @ Добавление товара
-* method: POST
-* /players/manufacturer/:man_id/create
-* redirect: /players/manufacturer/:man_id
-* через веб3 добавляет гарантию
-
-### @ Страница продавца
-* /players/seller/:seller_id
-* /players/seller.html
-* выдает список товаров для продажи в виде таблицы: информация о товаре, продать. В столбце продать находится форма где указывается логин пользователя, форма отправляет POST запрос на /players/seller/:seller_id/sell с данными: login (логин пользователя), item_id (скрытый <input type="hidden" value="item_id" со значением item_id)
-
-### @ Обработка продажи
-* method: POST
-* /players/seller/:man_id/sell
-* redirect: /players/seller/:man_id
-* продает используя web3
-
-### @ Страница сервис центра 
-* /players/service/:service_id
-* /players/service.html
-* список устройств в ремонте, форма для запроса на ремонт, форма у каждого устройства для возвращения.
-
-
