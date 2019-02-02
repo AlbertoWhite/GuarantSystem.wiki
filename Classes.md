@@ -1,8 +1,3 @@
-How to:
-1) Deploy Main contract.
-2) Use Main.registerUser(), Main.registerManufacturer(), Main.registerVendor(), Main.registerServiceCenter() to register according accounts. These functions will return addresses of the created accounts.
-3) Use given addresses to manipulate accounts according to this wiki.
-
 ```
 Data types:
 - address - address in blockchain
@@ -76,6 +71,9 @@ contract Item {
 - constructor (string serial, string info, uint warrantyPeriod, string warrantyTerms)
   - Constructs the contract with given serial number, information about the item, warranty period and warranty terms of the item
   - Sets the address of the creator as manufacturerID upon creation
+
+- getInfo () -> (serial, info, manufacturerID, vendorID, created, warrantyPeriod, warrantyTerms, activated, status, history)
+  - returns item's info
 
 - setVendor (address vendor)
   - Sets vendorID as vendor
