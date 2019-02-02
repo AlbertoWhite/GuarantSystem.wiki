@@ -37,6 +37,8 @@ contract Main {
 - vendorList [[ownerID, vendorID]]
 - serviceCenterList [[ownerID, serviceCenterID]]
 
+- constructor (address userDeployer, address manufacturerDeployer, address vendorDeployer, address serviceCenterDeployer)
+
 - ownerToID (address owner) -> address ID
 
 - registerUser (address owner) -> address user
