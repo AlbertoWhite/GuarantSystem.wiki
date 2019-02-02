@@ -33,9 +33,9 @@ Data types:
 ```
 contract Main {
 - userList [[ownerID, userID]]
-- manufacturerList [[ownerID, userID]]
-- vendorList [[ownerID, userID]]
-- serviceCenterList [[ownerID, userID]]
+- manufacturerList [[ownerID, manufacturerID]]
+- vendorList [[ownerID, vendorID]]
+- serviceCenterList [[ownerID, serviceCenterID]]
 
 - ownerToID (address owner) -> address ID
 
