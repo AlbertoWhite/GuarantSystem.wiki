@@ -32,24 +32,27 @@ Data types:
 
 ```
 contract Main {
+- userList [[ownerID, userID]]
+- manufacturerList [[ownerID, userID]]
+- vendorList [[ownerID, userID]]
+- serviceCenterList [[ownerID, userID]]
+
+- ownerToID (address owner) -> address ID
+
 - registerUser (address owner) -> address user
   - Creates User contract, sets it's ownerID
-  - Returns contract's address
 
 - registerManufacturer (address ownerID, string name, string physicalAddress, string registrationNumber) -> address manufacturer
   - Creates Manufacturer contract, sets it's ownerID
   - Fills name, physicalAddress and registrationNumber of the contract
-  - Returns contract's address
 
 - registerVendor (address ownerID, string name, string physicalAddress, string registrationNumber) -> address vendor
   - Creates Vendor contract, sets it's ownerID
   - Fills name, physicalAddress and registrationNumber of the contract
-  - Returns contract's address
 
 - registerServiceCenter (address ownerID, string name, string physicalAddress, string registrationNumber) -> address serviceCenter
   - Creates ServiceCenter contract, sets it's ownerID
   - Fills name, physicalAddress and registrationNumber of the contract
-  - Returns contract's address
 }
 ```
 
