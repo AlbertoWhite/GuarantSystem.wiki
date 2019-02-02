@@ -96,10 +96,10 @@ contract Item {
 ```
 
 ```
-TODO
 contract User {
 - id              (address)           - address of this contract
 - ownerID         (address (private)) - private address of the owner of the account
+- items           ([address])         - list of items owned by the user
 }
 ```
 
