@@ -1,3 +1,4 @@
+
 ```
 Data types:
 - address - address in blockchain
@@ -35,6 +36,9 @@ contract Main {
 - constructor (address userDeployer, address manufacturerDeployer, address vendorDeployer, address serviceCenterDeployer)
 
 - ownerToID (address owner) -> address ID
+- getManufacturerList () -> [[pubkey, manufacturerID]]
+- getVendorList () -> [[pubkey, vendorID]]
+- getServiceCenterList () -> [[pubkey, serviceCenterID]]
 
 - registerUser (address owner) -> address user
   - Creates User contract, sets it's ownerID
@@ -68,8 +72,8 @@ contract Item {
 - status          (Status)            - status of the item
 - history         ([Action])          - history of the item
 
-- constructor (string serial, string info, uint warrantyPeriod, string warrantyTerms)
-  - Constructs the contract with given serial number, information about the item, warranty period and warranty terms of the item
+- constructor (address main, string serial, string info, uint warrantyPeriod, string warrantyTerms)
+  - Constructs the contract with given main registry, serial number, information about the item, warranty period and warranty terms of the item
   - Sets the address of the creator as manufacturerID upon creation
 
 - getInfo () -> (serial, info, manufacturerID, vendorID, created, warrantyPeriod, warrantyTerms, activated, status, history)
@@ -90,6 +94,22 @@ contract Item {
 - activateWarranty ()
   - Sets "activated" of the item as current time
     - Can only be applied once by the manufacturer or vendor
+
+- statusNormal () onlyServiceCenter
+  - Sets status to NORMAL
+  - Can only be applied by service center
+
+- statusOnService () onlyServiceCenter
+  - Sets status to ON_SERVICE
+  - Can only be applied by service center
+
+- statusDefected () onlyServiceCenter
+  - Sets status to DEFECTED
+  - Can only be applied by service center
+
+- statusReturned () onlyManufacturerOrVendor
+  - Sets status to RETURNED
+  - Can only be applied by manufacturer or vendor
 }
 ```
 
@@ -100,6 +120,11 @@ contract User {
 - items           ([address])         - list of items owned by the user
 
 - getItems () -> [address]
+
+- requestTransfer (address user, address[] items)
+- acceptTransfer (address user, address[] items)
+- declineTransfer (address user, address[] items)
+- revertTransfer (address user, address[] items)
 }
 ```
 
@@ -114,8 +139,8 @@ contract Manufacturer {
 - serviceCenters          ([address])           - service centers that are in partnership
 - pendingItems            ([address])           - items that are not yet sold
 
-- constructor (address owner, string name, string physicalAddress, string registrationNumber)
-  - Constructs the contract with given owner, name, physical address and registration number of the manufacturer
+- constructor (address main, address owner, string name, string physicalAddress, string registrationNumber)
+  - Constructs the contract with given main registry, owner, name, physical address and registration number of the manufacturer
   - Sets the address of the creator as ownerID upon creation
 
 - getInfo () -> (name, physicalAddress, registrationNumber)
@@ -130,14 +155,15 @@ contract Manufacturer {
   - Returns item's address
 
 - requestPartnership (address partner)
-
 - acceptPartnership (address partner)
-
 - declinePartnership (address partner)
-
 - revertPartnership (address partner)
-
 - cancelPartnership (address partner)
+
+- requestTransfer (address vendor, address[] items)
+- acceptTransfer (address vendor, address[] items)
+- declineTransfer (address vendor, address[] items)
+- revertTransfer (address vendor, address[] items)
 
 - setVendorToItem (address vendor, address item)
   - Sets vendorID of the item to vendor
@@ -159,8 +185,8 @@ contract Vendor {
 - manufacturers           ([address])           - manufacturers that are in partnership
 - pendingItems            ([address])           - items that are not yet sold
 
-- constructor (address owner, string name, string physicalAddress, string registrationNumber)
-  - Constructs the contract with given owner, name, physical address and registration number of the vendor
+- constructor (address main, address owner, string name, string physicalAddress, string registrationNumber)
+  - Constructs the contract with given main registry, owner, name, physical address and registration number of the vendor
   - Sets the address of the creator as ownerID upon creation
 
 - getInfo () -> (name, physicalAddress, registrationNumber)
@@ -168,14 +194,15 @@ contract Vendor {
 - getPendingItems () -> [address]
 
 - requestPartnership (address partner)
-
 - acceptPartnership (address partner)
-
 - declinePartnership (address partner)
-
 - revertPartnership (address partner)
-
 - cancelPartnership (address partner)
+
+- requestTransfer (address vendor or user, address[] items)
+- acceptTransfer (address vendor or user, address[] items)
+- declineTransfer (address vendor or user, address[] items)
+- revertTransfer (address vendor or user, address[] items)
 
 - setOwnerToItem (address user, address item)
   - Sets ownerID of the item as user
@@ -197,8 +224,8 @@ contract ServiceCenter {
 - manufacturers           ([address])           - manufacturers that are in partnership
 - pendingItems            ([address])           - items that are not yet processed
 
-- constructor (address owner, string name, string physicalAddress, string registrationNumber)
-  - Constructs the contract with given owner, name, physical address and registration number of the service center
+- constructor (address main, address owner, string name, string physicalAddress, string registrationNumber)
+  - Constructs the contract with given main registry, owner, name, physical address and registration number of the service center
   - Sets the address of the creator as ownerID upon creation
 
 - getInfo () -> (name, physicalAddress, registrationNumber)
@@ -206,13 +233,14 @@ contract ServiceCenter {
 - getPendingItems () -> [address]
 
 - requestPartnership (address partner)
-
 - acceptPartnership (address partner)
-
 - declinePartnership (address partner)
-
 - revertPartnership (address partner)
-
 - cancelPartnership (address partner)
+
+- requestTransfer (address user, address[] items)
+- acceptTransfer (address user, address[] items)
+- declineTransfer (address user, address[] items)
+- revertTransfer (address user, address[] items)
 }
 ```
