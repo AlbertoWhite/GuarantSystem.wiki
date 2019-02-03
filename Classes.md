@@ -95,19 +95,19 @@ contract Item {
   - Sets "activated" of the item as current time
     - Can only be applied once by the manufacturer or vendor
 
-- statusNormal () onlyServiceCenter
+- statusNormal ()
   - Sets status to NORMAL
   - Can only be applied by service center
 
-- statusOnService () onlyServiceCenter
+- statusOnService ()
   - Sets status to ON_SERVICE
   - Can only be applied by service center
 
-- statusDefected () onlyServiceCenter
+- statusDefected ()
   - Sets status to DEFECTED
   - Can only be applied by service center
 
-- statusReturned () onlyManufacturerOrVendor
+- statusReturned ()
   - Sets status to RETURNED
   - Can only be applied by manufacturer or vendor
 }
